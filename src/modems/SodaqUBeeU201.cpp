@@ -67,8 +67,6 @@ bool SodaqUBeeU201::modemSleepFxn() {
 }
 
 bool SodaqUBeeU201::extraModemSetup() {
-    bool success = gsmModem.init();
-    _modemName   = gsmModem.getModemName();
     // Turn on network indicator light
     // Pin 16 = GPIO1, function 2 = network status indication
     gsmModem.sendAT(GF("+UGPIOC=16,2"));
@@ -76,7 +74,8 @@ bool SodaqUBeeU201::extraModemSetup() {
         // NOTE: We don't consider setup a failure without the light
         MS_DBG(F("Failed to configure network indicator LED"));
     }
-    return success;
+    // It's not really a problem if the network indicator light setup fails
+    return true;
 }
 
 // cSpell:ignore UGPIOC

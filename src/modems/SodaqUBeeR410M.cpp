@@ -121,13 +121,12 @@ bool SodaqUBeeR410M::modemHardResetImpl() {
 }
 
 bool SodaqUBeeR410M::extraModemSetup() {
-    bool success = gsmModem.init();
-    _modemName   = gsmModem.getModemName();
     // Turn on network indicator light
     // Pin 16 = GPIO1, function 2 = network status indication
     gsmModem.sendAT(GF("+UGPIOC=16,2"));
-    success &= gsmModem.waitResponse() == 1;
-    return success;
+    gsmModem.waitResponse() == 1;
+    // It's not really a problem if the network indicator light setup fails
+    return true;
 }
 
 

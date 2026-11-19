@@ -80,10 +80,6 @@ bool DigiXBeeCellularTransparent::modemSleepFxn() {
 
 bool DigiXBeeCellularTransparent::extraModemSetup() {
     bool success = true;
-    // First run the TinyGSM init() function for the XBee.
-    MS_DBG(F("Initializing the XBee..."));
-    success &= gsmModem.init();
-    _modemName = gsmModem.getModemName();
     // Then enter command mode to set pin outputs.
     /// @todo Consider failing if any individual XBee command mode setting
     /// change fails.

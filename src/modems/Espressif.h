@@ -210,30 +210,22 @@ class Espressif : public loggerModemImpl<GsmModemType_T, true> {
         return this->gsmModem.networkConnect(this->_ssid, this->_pwd);
     }
 
-
     bool extraModemSetup() override {
-        bool success = this->gsmModem.init();
-        // Attempt to get the modem name even without a successful init
-        // The full make and model won't be returned, but it will at least be
-        // something that identifies the modem as an ESP32, which is helpful for
-        // debugging.
-        this->_modemName = this->gsmModem.getModemName();
-        if (success) {
-            // AT+CWCOUNTRY=<country_policy>,<country_code>,<start_channel>,<total_channel_count>
-            // <country_policy>:
-            //     0: will change the county code to be the same as the AP that
-            //     the ESP32 is connected to. 1: the country code will not
-            //     change, always be the one set by command.
-            // <country_code>: country code. Maximum length: 3 characters. Refer
-            // to
-            //     ISO 3166-1 alpha-2 for country codes.
-            // <start_channel>: the channel number to start. Range: [1,14].
-            // <total_channel_count>: total number of channels.
-            // We set the country code to default to US, but allow it to change
-            // if the AP is in a different country.
-            this->gsmModem.sendAT(GF("+CWCOUNTRY=0,\"US\",1,13"));
-            success &= (this->gsmModem.waitResponse() == 1);
-        }
+        bool success = false;
+        // AT+CWCOUNTRY=<country_policy>,<country_code>,<start_channel>,<total_channel_count>
+        // <country_policy>:
+        //     0: will change the county code to be the same as the AP that
+        //     the ESP32 is connected to. 1: the country code will not
+        //     change, always be the one set by command.
+        // <country_code>: country code. Maximum length: 3 characters. Refer
+        // to
+        //     ISO 3166-1 alpha-2 for country codes.
+        // <start_channel>: the channel number to start. Range: [1,14].
+        // <total_channel_count>: total number of channels.
+        // We set the country code to default to US, but allow it to change
+        // if the AP is in a different country.
+        this->gsmModem.sendAT(GF("+CWCOUNTRY=0,\"US\",1,13"));
+        success &= (this->gsmModem.waitResponse() == 1);
 #if 0
         // Make sure we're staying in station mode so sleep can happen
         this->gsmModem.sendAT(GF("+CWMODE_DEF=1"));

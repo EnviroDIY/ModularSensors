@@ -54,9 +54,8 @@ bool Sodaq2GBeeR6::modemSleepFxn() {
 }
 
 bool Sodaq2GBeeR6::extraModemSetup() {
-    bool success = gsmModem.init();
-    _modemName   = gsmModem.getModemName();
-    return success;
+    // No action needed
+    return true;
 }
 
 void Sodaq2GBeeR6::setVRefPin(int8_t vRefPin) {

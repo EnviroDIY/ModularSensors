@@ -80,11 +80,6 @@ bool DigiXBeeWifi::connectInternet(uint32_t maxConnectionTime) {
 
 bool DigiXBeeWifi::extraModemSetup() {
     bool success = true;
-    // First run the TinyGSM init() function for the XBee.
-    MS_DBG(F("Initializing the XBee..."));
-    success &= gsmModem.init();
-    if (!success) { MS_DBG(F("Failed TinyGSM init")); }
-    _modemName = gsmModem.getModemName();
     // Then enter command mode to set pin outputs.
     MS_DBG(F("Putting XBee into command mode..."));
     /// @todo Consider failing if any individual XBee command mode setting

@@ -31,9 +31,6 @@ bool SIMComSIM7080::connectWithCredentials() {
 
 
 bool SIMComSIM7080::extraModemSetup() {
-    bool success = gsmModem.init();
-    _modemName   = gsmModem.getModemName();
-
     // The modem is liable to crash if the send buffer overflows and TinyGSM
     // offers no way to know when that might happen. Reduce the chance of
     // problems by maxing out the send buffer size. This size should accommodate
@@ -58,7 +55,8 @@ bool SIMComSIM7080::extraModemSetup() {
     gsmModem.sendAT(F("+CBATCHK=1"));
     gsmModem.waitResponse();
 
-    return success;
+    // None of the extra setup commands are critical, so we just return true
+    return true;
 }
 
 

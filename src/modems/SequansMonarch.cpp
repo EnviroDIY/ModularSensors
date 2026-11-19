@@ -100,8 +100,7 @@ bool SequansMonarch::modemSleepFxn() {
 
 
 bool SequansMonarch::extraModemSetup() {
-    bool success = gsmModem.init();
-    _modemName   = gsmModem.getModemName();
+    bool success = true;
     // Turn on the LED
     gsmModem.sendAT(GF("+SQNLED=1"));
     success &= static_cast<bool>(gsmModem.waitResponse());

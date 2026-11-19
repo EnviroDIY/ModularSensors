@@ -275,27 +275,25 @@ class loggerModemImpl
  public:
     bool modemSetup() override {
         bool success = true;
-        MS_DBG(F("Starting modem setup for"), getModemName());
+
+        // Pre-fill the modem name with the configured name based on the used
+        // modem template without querying the modem yet
+        _modemName = gsmModem.getConfiguredModem();
+        MS_DBG(F("Starting modem setup for"), _modemName);
 
         // Confirm that the modem responds to AT commands
-        {
-            MS_START_DEBUG_TIMER;
-            MS_DBG(F("Waiting up to"), _max_at_response_time_ms,
-                   F("ms for modem to respond to AT commands..."));
-            success &= gsmModem.testAT(_max_at_response_time_ms + 500);
-            if (success) {
-                MS_DBG(F("... modem responded after"), MS_PRINT_DEBUG_TIMER,
-                       F("milliseconds."));
-            } else {
-                PRINTOUT(F("Modem did not respond to AT commands during setup "
-                           "attempt!"));
-                return false;
-            }
+        MS_START_DEBUG_TIMER;
+        MS_DBG(F("Waiting up to"), _max_at_response_time_ms,
+               F("ms for modem to respond to AT commands..."));
+        success &= gsmModem.testAT(_max_at_response_time_ms + 500);
+        if (success) {
+            MS_DBG(F("... modem responded after"), MS_PRINT_DEBUG_TIMER,
+                   F("milliseconds."));
+        } else {
+            PRINTOUT(F(
+                "Modem did not respond to AT commands during setup attempt!"));
+            return false;
         }
-
-        // Get modem name
-        _modemName = gsmModem.getModemName();
-        MS_DBG(F("Modem is a:"), _modemName);
 
         // Initialize the modem
         MS_START_DEBUG_TIMER;
@@ -309,6 +307,8 @@ class loggerModemImpl
             return false;
         }
 
+        // After init, ask the modem for its name and other info
+        _modemName = gsmModem.getModemName();
         // Get modem info
         _modemHwVersion    = gsmModem.getModemModel();
         _modemFwVersion    = gsmModem.getModemRevision();
@@ -318,17 +318,17 @@ class loggerModemImpl
         success &= extraModemSetup();
         if (!success) {
             PRINTOUT(F("Extra modem-specific setup failed!"));
-            PRINTOUT(F("Modem is assumed to be a"), getModemName());
+            PRINTOUT(F("Modem is assumed to be a"), _modemName);
             return false;
         }
 
         if (success) {
             _hasBeenSetup = true;
-            PRINTOUT(F("Successfully setup a"), getModemName());
-            PRINTOUT("Modem InfoString:", modem.getModemInfo());
-            PRINTOUT(F("Modem HW:"), _modemHwVersion);
-            PRINTOUT(F("Modem FW:"), _modemFwVersion);
-            PRINTOUT(F("Modem SN:"), _modemSerialNumber);
+            PRINTOUT(F("Successfully setup a"), _modemName);
+            PRINTOUT("Modem InfoString:", gsmModem.getModemInfo());
+            MS_DBG(F("Modem HW:"), _modemHwVersion);
+            MS_DBG(F("Modem FW:"), _modemFwVersion);
+            MS_DBG(F("Modem SN:"), _modemSerialNumber);
         }
 
         return success;
