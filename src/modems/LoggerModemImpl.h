@@ -281,21 +281,9 @@ class loggerModemImpl
         _modemName = gsmModem.getConfiguredModem();
         MS_DBG(F("Starting modem setup for"), _modemName);
 
-        // Confirm that the modem responds to AT commands
-        MS_START_DEBUG_TIMER;
-        MS_DBG(F("Waiting up to"), _max_at_response_time_ms,
-               F("ms for modem to respond to AT commands..."));
-        success &= gsmModem.testAT(_max_at_response_time_ms + 500);
-        if (success) {
-            MS_DBG(F("... modem responded after"), MS_PRINT_DEBUG_TIMER,
-                   F("milliseconds."));
-        } else {
-            PRINTOUT(F(
-                "Modem did not respond to AT commands during setup attempt!"));
-            return false;
-        }
-
         // Initialize the modem
+        // NOTE: As of 11/19/2026 all implemented modems run an AT test as the
+        // first step of the init, so we don't need to test it in advance.
         MS_START_DEBUG_TIMER;
         MS_DBG(F("Initializing modem..."));
         success &= gsmModem.init();

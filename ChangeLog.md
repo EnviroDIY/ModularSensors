@@ -75,6 +75,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **Potentially breaking** Removed the setup from the modemWake function.
+  Users must now ensure that the modem is properly set up before using it.
+
 ### Added
 
 ### Removed

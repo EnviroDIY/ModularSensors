@@ -109,6 +109,7 @@ bool DigiXBee3GBypass::extraModemSetup() {
         delay(5000L);
         /** Re-initialize the TinyGSM u-blox instance. */
         MS_DBG(F("Attempting to reconnect to the u-blox SARA U201 module..."));
+        // Allow some time for the module to become responsive after the reset
         success &= gsmModem.testAT(15000L);
         success &= gsmModem.init();
         _modemName = gsmModem.getModemName();

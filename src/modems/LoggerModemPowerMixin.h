@@ -192,9 +192,9 @@ class loggerModemPowerMixin {
         while (!success && atAttempts < 2) {
             // Check that the modem is responding to AT commands.
             MS_START_DEBUG_TIMER;
-            MS_DBG(F("\nWaiting up to"), derived()._max_at_response_time_ms,
-                   F("ms for"), derived().getModemName(),
-                   F("to respond to AT commands..."));
+            MS_DBG(F("\nWaiting up to"),
+                   derived()._max_at_response_time_ms + 500, F("ms for"),
+                   derived().getModemName(), F("to respond to AT commands..."));
             success = derived().gsmModem.testAT(
                 derived()._max_at_response_time_ms + 500);
             if (success) {
@@ -380,15 +380,7 @@ class loggerModemPowerMixin {
             // modem responds to AT commands.
             MS_DEEP_DBG(F("No modem status pins, checking if modem is awake by "
                           "testing AT response"));
-            int8_t i   = 5;
-            bool   res = false;
-            while (i && !res) {
-                derived().gsmModem.sendAT();
-                res = derived().gsmModem.waitResponse(100) == 1;
-                if (res) break;
-                delay(50);
-                i--;
-            }
+            bool res = derived().gsmModem.testAT(500);
             MS_DBG(F("Tested AT command and got"),
                    res ? F("OK") : F("no response"), F("meaning"),
                    derived().getModemName(),
